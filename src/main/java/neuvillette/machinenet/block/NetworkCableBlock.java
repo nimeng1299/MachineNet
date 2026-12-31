@@ -44,7 +44,10 @@ public final class NetworkCableBlock extends PipeBlock {
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
                                      LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        return state.setValue(PROPERTY_BY_DIRECTION.get(direction), neighbor.is(this));
+        boolean connected = neighbor.is(this)
+                || (neighbor.getBlock() instanceof NetworkDeviceBlock device
+                        && device.canConnectCable(neighbor, direction.getOpposite()));
+        return state.setValue(PROPERTY_BY_DIRECTION.get(direction), connected);
     }
 
     @Override
