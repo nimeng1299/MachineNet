@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+/build/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.run/
+.vscode/
+.classpath
+.project
+.settings/
+/bin/
+/out/
+
+# NeoForge development runs and data generator cache
+/run/
+/runs/
+/src/generated/resources/.cache/
+hs_err_pid*.log
