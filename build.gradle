@@ -13,6 +13,29 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+// Keep development mods off the published runtime dependency list.
+configurations {
+    devMods {
+        canBeConsumed = false
+        canBeResolved = false
+    }
+    compileOnly.extendsFrom devMods
+    runtimeClasspath.extendsFrom devMods
+}
+
+dependencies {
+    devMods "maven.modrinth:jade:${jade_version}"
+    devMods "maven.modrinth:emi:${emi_version}"
+}
+
 neoForge {
     version = project.neo_version
     parchment {

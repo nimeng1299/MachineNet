@@ -29,6 +29,6 @@ Minecraft 1.21.1 的 NeoForge 模组，模组 ID 为 `machinenet`。开发使用
 
 ## 从哪里开始
 
-- [MachineNet.java](src/main/java/io/github/nimeng1299/machinenet/MachineNet.java) 是模组入口。启动成功时日志中会出现 `MachineNet loaded`。
+- [MachineNet.java](src/main/java/neuvillette/machinenet/MachineNet.java) 是模组入口。启动成功时日志中会出现 `MachineNet loaded`。
 - [gradle.properties](gradle.properties) 定义版本号、模组 ID、名称、包组和许可证。修改模组 ID 时同步更新 `MachineNet.MOD_ID`。
 - [neoforge.mods.toml](src/main/templates/META-INF/neoforge.mods.toml) 是模组元数据模板，由构建和 IDE 同步任务填充。

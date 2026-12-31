@@ -1,4 +1,4 @@
-package io.github.nimeng1299.machinenet;
+package neuvillette.machinenet;
 
 import com.mojang.logging.LogUtils;
 import net.neoforged.fml.common.Mod;
