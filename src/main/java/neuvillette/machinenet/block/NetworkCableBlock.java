@@ -46,9 +46,8 @@ public final class NetworkCableBlock extends PipeBlock implements NetworkNode {
     }
 
     @Override
-    public long[] getNetworkIds(ServerLevel level, BlockPos pos, BlockState state) {
-        long id = level.getData(MachineNet.NETWORKS).getCableNetworkId(pos.asLong());
-        return id == 0 ? new long[0] : new long[] {id};
+    public long getNetworkId(ServerLevel level, BlockPos pos) {
+        return level.getData(MachineNet.NETWORKS).getCableNetworkId(pos.asLong());
     }
 
     @Override
@@ -62,7 +61,7 @@ public final class NetworkCableBlock extends PipeBlock implements NetworkNode {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (level instanceof ServerLevel server && !newState.is(this)) {
-            server.getData(MachineNet.NETWORKS).removeCable(pos.asLong());
+            server.getData(MachineNet.NETWORKS).removeNode(pos.asLong());
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

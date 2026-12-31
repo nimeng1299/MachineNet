@@ -1,7 +1,5 @@
 package neuvillette.machinenet.compat.jade;
 
-import java.util.Arrays;
-import java.util.stream.Collectors;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -38,7 +36,7 @@ public final class MachineNetJadePlugin implements IWailaPlugin {
         INSTANCE;
 
         private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MachineNet.MOD_ID, "network_id");
-        private static final String IDS = "machinenet:network_ids";
+        private static final String ID = "machinenet:network_id";
 
         @Override
         public ResourceLocation getUid() {
@@ -48,20 +46,20 @@ public final class MachineNetJadePlugin implements IWailaPlugin {
         @Override
         public void appendServerData(CompoundTag data, BlockAccessor accessor) {
             if (accessor.getLevel() instanceof ServerLevel level && accessor.getBlock() instanceof NetworkNode node) {
-                data.putLongArray(IDS, node.getNetworkIds(level, accessor.getPosition(), accessor.getBlockState()));
+                data.putLong(ID, node.getNetworkId(level, accessor.getPosition()));
             }
         }
 
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
             CompoundTag data = accessor.getServerData();
-            if (!data.contains(IDS)) {
+            if (!data.contains(ID)) {
                 return;
             }
-            long[] ids = data.getLongArray(IDS);
-            Component value = ids.length == 0
+            long id = data.getLong(ID);
+            Component value = id == 0
                     ? Component.translatable("tooltip.machinenet.disconnected")
-                    : Component.literal(Arrays.stream(ids).mapToObj(Long::toString).collect(Collectors.joining(", ")));
+                    : Component.literal(Long.toString(id));
             tooltip.add(Component.translatable("tooltip.machinenet.network_id", value));
         }
     }

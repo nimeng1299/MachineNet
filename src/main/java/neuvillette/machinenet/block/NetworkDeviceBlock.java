@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,8 +25,23 @@ public abstract class NetworkDeviceBlock extends Block implements NetworkNode {
     }
 
     @Override
-    public long[] getNetworkIds(ServerLevel level, BlockPos pos, BlockState state) {
-        return level.getData(MachineNet.NETWORKS)
-                .getAdjacentNetworkIds(pos.asLong(), side -> canConnectCable(state, side));
+    public long getNetworkId(ServerLevel level, BlockPos pos) {
+        return level.getData(MachineNet.NETWORKS).getDeviceNetworkId(pos.asLong());
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (level instanceof ServerLevel server) {
+            server.getData(MachineNet.NETWORKS).updateDevice(pos.asLong(), side -> canConnectCable(state, side));
+        }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (level instanceof ServerLevel server && !newState.is(this)) {
+            server.getData(MachineNet.NETWORKS).removeNode(pos.asLong());
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 }

@@ -21,7 +21,9 @@ Minecraft 1.21.1 的 NeoForge 模组，模组 ID 为 `machinenet`。开发使用
 
 同一维度内，六个方向相邻的网线共享网络 ID。接通两张网络或拆线导致网络分裂时，较大的一侧保留原 ID。服务端只统计已加载区块，区块重新加载或重启世界后 ID 可能变化。
 
-机器继承 [NetworkDeviceBlock](src/main/java/neuvillette/machinenet/block/NetworkDeviceBlock.java)，通过 `canConnectCable` 指定可接线面。机器可接入多个网络，不会把它们连通。在服务端调用 `NetworkNode.getNetworkIds(level, pos, state)` 可获得去重后的 ID 数组。两台机器在同一维度且至少共享一个 ID 时，就接入了同一张网络。
+机器继承 [NetworkDeviceBlock](src/main/java/neuvillette/machinenet/block/NetworkDeviceBlock.java)，通过 `canConnectCable` 指定可接线面。机器会合并这些面上网线所属的网络，与所有接入的网线共用一个网络 ID。相邻机器需要通过网线连接。拆除机器或断开接线面后，失去连通的网线会重新分成独立网络。
+
+在服务端调用 `NetworkNode.getNetworkId(level, pos)` 可获得当前网络 ID，未连接时返回 `0`。同一维度中，网络 ID 相同且非零的机器属于同一张网络。
 
 服务端和客户端安装 Jade 后，准星指向网线或机器即可查看网络 ID。没有接线的机器会显示“未连接”。不安装 Jade 也能使用网络功能。
 

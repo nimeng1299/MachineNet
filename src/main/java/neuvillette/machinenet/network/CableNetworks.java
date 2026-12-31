@@ -6,22 +6,26 @@ import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import it.unimi.dsi.fastutil.longs.LongSets;
-import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.LongConsumer;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import neuvillette.machinenet.MachineNet;
 import neuvillette.machinenet.block.NetworkCableBlock;
+import neuvillette.machinenet.block.NetworkDeviceBlock;
 
-/** 每个服务端维度独立维护已加载的网线。ID 只在当前维度的运行期间有效。 */
+/** 每个服务端维度独立维护已加载的网线和机器。ID 只在当前维度的运行期间有效。 */
 public final class CableNetworks {
     private static final Direction[] SIDES = Direction.values();
     private final Long2ObjectOpenHashMap<Network> byCable = new Long2ObjectOpenHashMap<>();
+    private final Long2ObjectOpenHashMap<EnumSet<Direction>> deviceSides = new Long2ObjectOpenHashMap<>();
     private long nextId = 1;
 
     private static final class Network {
@@ -34,22 +38,29 @@ public final class CableNetworks {
         }
     }
 
+    private static boolean isNetworkBlock(BlockState state) {
+        return state.getBlock() instanceof NetworkCableBlock || state.getBlock() instanceof NetworkDeviceBlock;
+    }
+
     public static void onChunkLoad(ChunkEvent.Load event) {
         if (event.getLevel() instanceof ServerLevel level && event.getChunk() instanceof LevelChunk chunk) {
             CableNetworks networks = level.getData(MachineNet.NETWORKS);
-            // findBlocks 会跳过调色板中没有网线的区段，不访问相邻区块。
-            chunk.findBlocks(state -> state.getBlock() instanceof NetworkCableBlock,
-                    (pos, state) -> networks.addCable(pos.asLong()));
+            chunk.findBlocks(CableNetworks::isNetworkBlock, (pos, state) -> {
+                if (state.getBlock() instanceof NetworkDeviceBlock device) {
+                    networks.updateDevice(pos.asLong(), side -> device.canConnectCable(state, side));
+                } else {
+                    networks.addCable(pos.asLong());
+                }
+            });
         }
     }
 
     public static void onChunkUnload(ChunkEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level && event.getChunk() instanceof LevelChunk chunk) {
             LongSet removed = new LongOpenHashSet();
-            chunk.findBlocks(state -> state.getBlock() instanceof NetworkCableBlock,
-                    (pos, state) -> removed.add(pos.asLong()));
+            chunk.findBlocks(CableNetworks::isNetworkBlock, (pos, state) -> removed.add(pos.asLong()));
             if (!removed.isEmpty()) {
-                level.getData(MachineNet.NETWORKS).removeCables(removed);
+                level.getData(MachineNet.NETWORKS).removeNodes(removed);
             }
         }
     }
@@ -60,47 +71,102 @@ public final class CableNetworks {
         return network == null ? 0 : network.id;
     }
 
-    /** 机器只查询可接线面的网络，不参与网线之间的连通性计算。 */
-    public long[] getAdjacentNetworkIds(long pos, Predicate<Direction> canConnect) {
-        LongArrayList ids = new LongArrayList(SIDES.length);
-        for (Direction side : SIDES) {
-            long id = getCableNetworkId(BlockPos.offset(pos, side));
-            if (id != 0 && canConnect.test(side) && !ids.contains(id)) {
-                ids.add(id);
+    /** 所有可接线面上的网线已合并，未接线的机器没有 ID。 */
+    public long getDeviceNetworkId(long pos) {
+        EnumSet<Direction> sides = deviceSides.get(pos);
+        if (sides != null) {
+            for (Direction side : sides) {
+                long id = getCableNetworkId(BlockPos.offset(pos, side));
+                if (id != 0) {
+                    return id;
+                }
             }
         }
-        long[] result = ids.toLongArray();
-        Arrays.sort(result);
-        return result;
+        return 0;
+    }
+
+    public void updateDevice(long pos, Predicate<Direction> canConnect) {
+        EnumSet<Direction> sides = EnumSet.noneOf(Direction.class);
+        for (Direction side : SIDES) {
+            if (canConnect.test(side)) {
+                sides.add(side);
+            }
+        }
+        EnumSet<Direction> previous = deviceSides.put(pos, sides);
+        if (sides.equals(previous)) {
+            return;
+        }
+        if (previous != null && !sides.containsAll(previous)) {
+            // 原接线面上的网线属于同一网络。按新接线面搜索，保留仍连通的分支。
+            LongSet boundary = new LongOpenHashSet();
+            forEachDeviceCable(pos, previous, boundary::add);
+            if (boundary.size() > 1) {
+                split(byCable.get(boundary.iterator().nextLong()), boundary);
+            }
+        }
+        if (sides.size() > 1 && (previous == null || !previous.containsAll(sides))) {
+            mergeConnections(pos);
+        }
     }
 
     public void addCable(long pos) {
         if (byCable.containsKey(pos)) {
             return;
         }
-        Network target = null;
-        int connections = 0;
-        for (Direction side : SIDES) {
-            Network neighbor = byCable.get(BlockPos.offset(pos, side));
-            if (neighbor != null) {
-                connections++;
-                if (target == null || neighbor.cables.size() > target.cables.size()) {
-                    target = neighbor;
-                }
-            }
-        }
+        Network target = mergeConnections(pos);
         if (target == null) {
             target = new Network(nextId++, new LongOpenHashSet());
-        } else if (connections > 1) {
-            for (Direction side : SIDES) {
-                Network neighbor = byCable.get(BlockPos.offset(pos, side));
-                if (neighbor != null && neighbor != target) {
-                    merge(target, neighbor);
-                }
-            }
         }
         target.cables.add(pos);
         byCable.put(pos, target);
+    }
+
+    // 机器将可接线面上的网线彼此连通。相邻机器之间没有直接连接。
+    private void forEachConnectedCable(long pos, LongConsumer visit) {
+        EnumSet<Direction> sides = deviceSides.get(pos);
+        if (sides != null) {
+            forEachDeviceCable(pos, sides, visit);
+            return;
+        }
+        for (Direction side : SIDES) {
+            long neighbor = BlockPos.offset(pos, side);
+            if (byCable.containsKey(neighbor)) {
+                visit.accept(neighbor);
+            } else {
+                EnumSet<Direction> ports = deviceSides.get(neighbor);
+                if (ports != null && ports.contains(side.getOpposite())) {
+                    forEachDeviceCable(neighbor, ports, visit);
+                }
+            }
+        }
+    }
+
+    private void forEachDeviceCable(long pos, EnumSet<Direction> sides, LongConsumer visit) {
+        for (Direction side : sides) {
+            long cable = BlockPos.offset(pos, side);
+            if (byCable.containsKey(cable)) {
+                visit.accept(cable);
+            }
+        }
+    }
+
+    private Network mergeConnections(long pos) {
+        LongArrayList connections = new LongArrayList(SIDES.length);
+        forEachConnectedCable(pos, connections::add);
+        Network target = null;
+        for (long cable : connections) {
+            Network neighbor = byCable.get(cable);
+            if (target == null || neighbor.cables.size() > target.cables.size()) {
+                target = neighbor;
+            }
+        }
+        for (long cable : connections) {
+            Network neighbor = byCable.get(cable);
+            if (neighbor != target) {
+                merge(target, neighbor);
+            }
+        }
+        return target;
     }
 
     private void merge(Network target, Network source) {
@@ -110,26 +176,25 @@ public final class CableNetworks {
         }
     }
 
-    public void removeCable(long pos) {
-        removeCables(LongSets.singleton(pos));
+    public void removeNode(long pos) {
+        removeNodes(LongSets.singleton(pos));
     }
 
-    void removeCables(LongSet removed) {
-        // 先移除整批网线，再按原网络收集断点，避免卸载区块时逐根重建。
+    void removeNodes(LongSet removed) {
+        // 先按原接线面收集仍保留的断点，再一次性移除整批网线和机器。
+        Map<Network, LongSet> boundaries = new HashMap<>();
         for (long pos : removed) {
+            forEachConnectedCable(pos, neighbor -> {
+                if (!removed.contains(neighbor)) {
+                    boundaries.computeIfAbsent(byCable.get(neighbor), key -> new LongOpenHashSet()).add(neighbor);
+                }
+            });
+        }
+        for (long pos : removed) {
+            deviceSides.remove(pos);
             Network network = byCable.remove(pos);
             if (network != null) {
                 network.cables.remove(pos);
-            }
-        }
-        Map<Network, LongSet> boundaries = new HashMap<>();
-        for (long pos : removed) {
-            for (Direction side : SIDES) {
-                long neighbor = BlockPos.offset(pos, side);
-                Network network = byCable.get(neighbor);
-                if (network != null) {
-                    boundaries.computeIfAbsent(network, key -> new LongOpenHashSet()).add(neighbor);
-                }
             }
         }
         boundaries.forEach(this::split);
@@ -199,12 +264,11 @@ public final class CableNetworks {
 
         long advance(Network network) {
             long pos = queue.dequeueLong();
-            for (Direction side : SIDES) {
-                long neighbor = BlockPos.offset(pos, side);
+            forEachConnectedCable(pos, neighbor -> {
                 if (byCable.get(neighbor) == network && visited.add(neighbor)) {
                     queue.enqueue(neighbor);
                 }
-            }
+            });
             return pos;
         }
     }
