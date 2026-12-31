@@ -1,13 +1,42 @@
 package neuvillette.machinenet;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import neuvillette.machinenet.block.NetworkCableBlock;
 
 @Mod(MachineNet.MOD_ID)
 public final class MachineNet {
     public static final String MOD_ID = "machinenet";
 
-    public MachineNet() {
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MOD_ID);
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
+    private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
+
+    public static final DeferredBlock<NetworkCableBlock> NETWORK_CABLE = BLOCKS.registerBlock(
+            "network_cable", NetworkCableBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(0.5F).sound(SoundType.METAL).noOcclusion());
+
+    public MachineNet(IEventBus modBus) {
+        ITEMS.registerSimpleBlockItem(NETWORK_CABLE);
+        CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.machinenet.main"))
+                .icon(NETWORK_CABLE::toStack)
+                .displayItems((parameters, output) -> output.accept(NETWORK_CABLE.get()))
+                .build());
+
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        CREATIVE_TABS.register(modBus);
         LogUtils.getLogger().info("MachineNet loaded");
     }
 }

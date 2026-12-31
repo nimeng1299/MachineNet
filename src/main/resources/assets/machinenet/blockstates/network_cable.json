@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          { "north": "false", "south": "false", "east": "false", "west": "false", "up": "false", "down": "false" },
+          { "north": "true", "south": "false" },
+          { "south": "true", "north": "false" },
+          { "east": "true", "west": "false" },
+          { "west": "true", "east": "false" },
+          { "up": "true", "down": "false" },
+          { "down": "true", "up": "false" },
+          { "north": "true", "east": "true" },
+          { "north": "true", "up": "true" },
+          { "east": "true", "up": "true" }
+        ]
+      },
+      "apply": { "model": "machinenet:block/network_cable_connector" }
+    },
+    {
+      "when": { "north": "true", "south": "true", "east": "false", "west": "false", "up": "false", "down": "false" },
+      "apply": { "model": "machinenet:block/network_cable_straight" }
+    },
+    {
+      "when": { "north": "false", "south": "false", "east": "true", "west": "true", "up": "false", "down": "false" },
+      "apply": { "model": "machinenet:block/network_cable_straight", "y": 90 }
+    },
+    {
+      "when": { "north": "false", "south": "false", "east": "false", "west": "false", "up": "true", "down": "true" },
+      "apply": { "model": "machinenet:block/network_cable_straight", "x": 270 }
+    },
+    {
+      "when": { "north": "true" },
+      "apply": { "model": "machinenet:block/network_cable_side" }
+    },
+    {
+      "when": { "east": "true" },
+      "apply": { "model": "machinenet:block/network_cable_side", "y": 90 }
+    },
+    {
+      "when": { "south": "true" },
+      "apply": { "model": "machinenet:block/network_cable_side", "y": 180 }
+    },
+    {
+      "when": { "west": "true" },
+      "apply": { "model": "machinenet:block/network_cable_side", "y": 270 }
+    },
+    {
+      "when": { "up": "true" },
+      "apply": { "model": "machinenet:block/network_cable_side", "x": 270 }
+    },
+    {
+      "when": { "down": "true" },
+      "apply": { "model": "machinenet:block/network_cable_side", "x": 90 }
+    }
+  ]
+}
