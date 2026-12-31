@@ -1,18 +1,38 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "machinenet:block/network_cable",
-    "cable": "machinenet:block/network_cable"
+    "cable": "machinenet:block/network_cable",
+    "light": "machinenet:block/network_cable_light"
   },
   "elements": [
     {
+      "name": "White jacket",
       "from": [6, 6, 0],
       "to": [10, 10, 6],
       "faces": {
-        "up":   { "uv": [0, 0, 8, 12], "texture": "#cable" },
-        "down": { "uv": [0, 0, 8, 12], "texture": "#cable" },
-        "east": { "uv": [0, 0, 8, 12], "texture": "#cable", "rotation": 90 },
-        "west": { "uv": [0, 0, 8, 12], "texture": "#cable", "rotation": 90 }
+        "east": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" },
+        "west": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#cable" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Twin diffusers",
+      "from": [6.0625, 6.0625, 0],
+      "to": [9.9375, 9.9375, 6.0625],
+      "shade": false,
+      "faces": {
+        "east": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" },
+        "west": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#light" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#light" }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
       }
     }
   ]

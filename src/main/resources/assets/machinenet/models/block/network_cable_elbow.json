@@ -1,0 +1,421 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": { "particle": "machinenet:block/network_cable", "cable": "machinenet:block/network_cable", "light": "machinenet:block/network_cable_light" },
+  "elements": [
+    {
+      "name": "Outer rim",
+      "from": [6, 6, 0],
+      "to": [6.75, 10, 4.79293],
+      "faces": {
+        "west": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" },
+        "up": { "uv": [0, 0, 3, 16], "texture": "#cable" },
+        "down": { "uv": [0, 0, 3, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Center rib",
+      "from": [7.25, 6, 0],
+      "to": [8.75, 10, 4.54429],
+      "faces": {
+        "up": { "uv": [5, 0, 11, 16], "texture": "#cable" },
+        "down": { "uv": [5, 0, 11, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Inner rim",
+      "from": [9.25, 6, 0],
+      "to": [10, 10, 4.14647],
+      "faces": {
+        "up": { "uv": [13, 0, 16, 16], "texture": "#cable" },
+        "down": { "uv": [13, 0, 16, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Inner wall",
+      "from": [9.8, 6, 0],
+      "to": [10, 10, 3.99728],
+      "faces": {
+        "east": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Outer diffuser",
+      "from": [6.625, 6.0625, 0],
+      "to": [7.375, 9.9375, 4.66861],
+      "shade": false,
+      "faces": {
+        "up": { "uv": [2.5, 0, 5.5, 16], "texture": "#light" },
+        "down": { "uv": [2.5, 0, 5.5, 16], "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Inner diffuser",
+      "from": [8.625, 6.0625, 0],
+      "to": [9.375, 9.9375, 4.27079],
+      "shade": false,
+      "faces": {
+        "up": { "uv": [10.5, 0, 13.5, 16], "texture": "#light" },
+        "down": { "uv": [10.5, 0, 13.5, 16], "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Outer side light",
+      "from": [6.0625, 6.0625, 0],
+      "to": [6.2, 9.9375, 4.7805],
+      "shade": false,
+      "faces": {
+        "west": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Inner side light",
+      "from": [9.8, 6.0625, 0],
+      "to": [9.9375, 9.9375, 4.00971],
+      "shade": false,
+      "faces": {
+        "east": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Outer rim",
+      "from": [6, 6.008, 2.20707],
+      "to": [6.75, 9.992, 4.79293],
+      "rotation": { "angle": 22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "west": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" },
+        "up": { "uv": [0, 0, 3, 16], "texture": "#cable" },
+        "down": { "uv": [0, 0, 3, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Center rib",
+      "from": [7.25, 6.008, 2.45571],
+      "to": [8.75, 9.992, 4.54429],
+      "rotation": { "angle": 22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [5, 0, 11, 16], "texture": "#cable" },
+        "down": { "uv": [5, 0, 11, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Inner rim",
+      "from": [9.25, 6.008, 2.85354],
+      "to": [10, 9.992, 4.14647],
+      "rotation": { "angle": 22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [13, 0, 16, 16], "texture": "#cable" },
+        "down": { "uv": [13, 0, 16, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Inner wall",
+      "from": [9.8, 6.008, 3.00272],
+      "to": [10, 9.992, 3.99728],
+      "rotation": { "angle": 22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "east": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Outer diffuser",
+      "from": [6.625, 6.0705, 2.33139],
+      "to": [7.375, 9.9295, 4.66861],
+      "shade": false,
+      "rotation": { "angle": 22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [2.5, 0, 5.5, 16], "texture": "#light" },
+        "down": { "uv": [2.5, 0, 5.5, 16], "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Inner diffuser",
+      "from": [8.625, 6.0705, 2.72922],
+      "to": [9.375, 9.9295, 4.27079],
+      "shade": false,
+      "rotation": { "angle": 22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [10.5, 0, 13.5, 16], "texture": "#light" },
+        "down": { "uv": [10.5, 0, 13.5, 16], "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Outer side light",
+      "from": [6.0625, 6.0705, 2.2195],
+      "to": [6.2, 9.9295, 4.7805],
+      "shade": false,
+      "rotation": { "angle": 22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "west": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Inner side light",
+      "from": [9.8, 6.0705, 2.99029],
+      "to": [9.9375, 9.9295, 4.00971],
+      "shade": false,
+      "rotation": { "angle": 22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "east": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Outer rim",
+      "from": [6, 6, 2.20707],
+      "to": [6.75, 10, 4.79293],
+      "rotation": { "angle": 45, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "west": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" },
+        "up": { "uv": [0, 0, 3, 16], "texture": "#cable" },
+        "down": { "uv": [0, 0, 3, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Center rib",
+      "from": [7.25, 6, 2.45571],
+      "to": [8.75, 10, 4.54429],
+      "rotation": { "angle": 45, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [5, 0, 11, 16], "texture": "#cable" },
+        "down": { "uv": [5, 0, 11, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Inner rim",
+      "from": [9.25, 6, 2.85354],
+      "to": [10, 10, 4.14647],
+      "rotation": { "angle": 45, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [13, 0, 16, 16], "texture": "#cable" },
+        "down": { "uv": [13, 0, 16, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Inner wall",
+      "from": [9.8, 6, 3.00272],
+      "to": [10, 10, 3.99728],
+      "rotation": { "angle": 45, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "east": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Outer diffuser",
+      "from": [6.625, 6.0625, 2.33139],
+      "to": [7.375, 9.9375, 4.66861],
+      "shade": false,
+      "rotation": { "angle": 45, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [2.5, 0, 5.5, 16], "texture": "#light" },
+        "down": { "uv": [2.5, 0, 5.5, 16], "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Inner diffuser",
+      "from": [8.625, 6.0625, 2.72922],
+      "to": [9.375, 9.9375, 4.27079],
+      "shade": false,
+      "rotation": { "angle": 45, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [10.5, 0, 13.5, 16], "texture": "#light" },
+        "down": { "uv": [10.5, 0, 13.5, 16], "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Outer side light",
+      "from": [6.0625, 6.0625, 2.2195],
+      "to": [6.2, 9.9375, 4.7805],
+      "shade": false,
+      "rotation": { "angle": 45, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "west": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Inner side light",
+      "from": [9.8, 6.0625, 2.99029],
+      "to": [9.9375, 9.9375, 4.00971],
+      "shade": false,
+      "rotation": { "angle": 45, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "east": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Outer rim",
+      "from": [11.20707, 6.008, 9.25],
+      "to": [13.79293, 9.992, 10],
+      "rotation": { "angle": -22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "south": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" },
+        "up": { "uv": [0, 0, 3, 16], "rotation": 270, "texture": "#cable" },
+        "down": { "uv": [0, 0, 3, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Center rib",
+      "from": [11.45571, 6.008, 7.25],
+      "to": [13.54429, 9.992, 8.75],
+      "rotation": { "angle": -22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [5, 0, 11, 16], "rotation": 270, "texture": "#cable" },
+        "down": { "uv": [5, 0, 11, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Inner rim",
+      "from": [11.85354, 6.008, 6],
+      "to": [13.14647, 9.992, 6.75],
+      "rotation": { "angle": -22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [13, 0, 16, 16], "rotation": 270, "texture": "#cable" },
+        "down": { "uv": [13, 0, 16, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Inner wall",
+      "from": [12.00272, 6.008, 6],
+      "to": [12.99728, 9.992, 6.2],
+      "rotation": { "angle": -22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Outer diffuser",
+      "from": [11.33139, 6.0705, 8.625],
+      "to": [13.66861, 9.9295, 9.375],
+      "shade": false,
+      "rotation": { "angle": -22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [2.5, 0, 5.5, 16], "rotation": 270, "texture": "#light" },
+        "down": { "uv": [2.5, 0, 5.5, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Inner diffuser",
+      "from": [11.72922, 6.0705, 6.625],
+      "to": [13.27079, 9.9295, 7.375],
+      "shade": false,
+      "rotation": { "angle": -22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "up": { "uv": [10.5, 0, 13.5, 16], "rotation": 270, "texture": "#light" },
+        "down": { "uv": [10.5, 0, 13.5, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Outer side light",
+      "from": [11.2195, 6.0705, 9.8],
+      "to": [13.7805, 9.9295, 9.9375],
+      "shade": false,
+      "rotation": { "angle": -22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "south": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Inner side light",
+      "from": [11.99029, 6.0705, 6.0625],
+      "to": [13.00971, 9.9295, 6.2],
+      "shade": false,
+      "rotation": { "angle": -22.5, "axis": "y", "origin": [12.5, 8, 3.5] },
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Outer rim",
+      "from": [11.20707, 6, 9.25],
+      "to": [16, 10, 10],
+      "faces": {
+        "south": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" },
+        "up": { "uv": [0, 0, 3, 16], "rotation": 270, "texture": "#cable" },
+        "down": { "uv": [0, 0, 3, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Center rib",
+      "from": [11.45571, 6, 7.25],
+      "to": [16, 10, 8.75],
+      "faces": {
+        "up": { "uv": [5, 0, 11, 16], "rotation": 270, "texture": "#cable" },
+        "down": { "uv": [5, 0, 11, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Inner rim",
+      "from": [11.85354, 6, 6],
+      "to": [16, 10, 6.75],
+      "faces": {
+        "up": { "uv": [13, 0, 16, 16], "rotation": 270, "texture": "#cable" },
+        "down": { "uv": [13, 0, 16, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Inner wall",
+      "from": [12.00272, 6, 6],
+      "to": [16, 10, 6.2],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#cable" }
+      }
+    },
+    {
+      "name": "Outer diffuser",
+      "from": [11.33139, 6.0625, 8.625],
+      "to": [16, 9.9375, 9.375],
+      "shade": false,
+      "faces": {
+        "up": { "uv": [2.5, 0, 5.5, 16], "rotation": 270, "texture": "#light" },
+        "down": { "uv": [2.5, 0, 5.5, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Inner diffuser",
+      "from": [11.72922, 6.0625, 6.625],
+      "to": [16, 9.9375, 7.375],
+      "shade": false,
+      "faces": {
+        "up": { "uv": [10.5, 0, 13.5, 16], "rotation": 270, "texture": "#light" },
+        "down": { "uv": [10.5, 0, 13.5, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Outer side light",
+      "from": [11.2195, 6.0625, 9.8],
+      "to": [16, 9.9375, 9.9375],
+      "shade": false,
+      "faces": {
+        "south": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "Inner side light",
+      "from": [11.99029, 6.0625, 6.0625],
+      "to": [16, 9.9375, 6.2],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    }
+  ]
+}

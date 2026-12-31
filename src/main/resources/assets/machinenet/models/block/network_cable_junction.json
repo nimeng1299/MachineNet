@@ -1,0 +1,187 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "machinenet:block/network_cable",
+    "cable": "machinenet:block/network_cable",
+    "light": "machinenet:block/network_cable_light",
+    "end": "machinenet:block/network_cable_end"
+  },
+  "elements": [
+    {
+      "name": "Graphite • recessed corners",
+      "from": [5.625, 5.625, 5.625],
+      "to": [10.375, 10.375, 10.375],
+      "faces": {
+        "north": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "east": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "south": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "west": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "up": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "down": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "N–S • Porcelain shoulder",
+      "from": [5.75, 5.75, 5.5],
+      "to": [10.25, 10.25, 10.5],
+      "faces": {
+        "north": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "east": { "uv": [0, 0, 1, 16], "texture": "#cable" },
+        "south": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "west": { "uv": [0, 0, 1, 16], "texture": "#cable" },
+        "up": { "uv": [0, 0, 1, 16], "texture": "#cable" },
+        "down": { "uv": [0, 0, 1, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "N–S • Socket gasket",
+      "from": [5.84375, 5.84375, 5.4375],
+      "to": [10.15625, 10.15625, 10.5625],
+      "faces": {
+        "north": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "east": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "south": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "west": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "up": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "down": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "N–S • Cyan seal",
+      "from": [5.875, 5.875, 5.375],
+      "to": [10.125, 10.125, 10.625],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [3.55, 0, 4.45, 16], "texture": "#light" },
+        "east": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" },
+        "south": { "uv": [3.55, 0, 4.45, 16], "texture": "#light" },
+        "west": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" },
+        "up": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" },
+        "down": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "N–S • Flush port",
+      "from": [5.96875, 5.96875, 5.3125],
+      "to": [10.03125, 10.03125, 10.6875],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#end" },
+        "east": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "south": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#end" },
+        "west": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "up": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "down": { "uv": [6, 0, 10, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "E–W • Porcelain shoulder",
+      "from": [5.5, 5.75, 5.75],
+      "to": [10.5, 10.25, 10.25],
+      "faces": {
+        "north": { "uv": [0, 0, 1, 16], "texture": "#cable" },
+        "east": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "south": { "uv": [0, 0, 1, 16], "texture": "#cable" },
+        "west": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "up": { "uv": [0, 0, 1, 16], "texture": "#cable" },
+        "down": { "uv": [0, 0, 1, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "E–W • Socket gasket",
+      "from": [5.4375, 5.84375, 5.84375],
+      "to": [10.5625, 10.15625, 10.15625],
+      "faces": {
+        "north": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "east": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "south": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "west": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "up": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "down": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "E–W • Cyan seal",
+      "from": [5.375, 5.875, 5.875],
+      "to": [10.625, 10.125, 10.125],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" },
+        "east": { "uv": [3.55, 0, 4.45, 16], "texture": "#light" },
+        "south": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" },
+        "west": { "uv": [3.55, 0, 4.45, 16], "texture": "#light" },
+        "up": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" },
+        "down": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "E–W • Flush port",
+      "from": [5.3125, 5.96875, 5.96875],
+      "to": [10.6875, 10.03125, 10.03125],
+      "faces": {
+        "north": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "east": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#end" },
+        "south": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "west": { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#end" },
+        "up": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "down": { "uv": [6, 0, 10, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "U–D • Porcelain shoulder",
+      "from": [5.75, 5.5, 5.75],
+      "to": [10.25, 10.5, 10.25],
+      "faces": {
+        "north": { "uv": [0, 0, 1, 16], "texture": "#cable" },
+        "east": { "uv": [0, 0, 1, 16], "texture": "#cable" },
+        "south": { "uv": [0, 0, 1, 16], "texture": "#cable" },
+        "west": { "uv": [0, 0, 1, 16], "texture": "#cable" },
+        "up": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "down": { "uv": [6, 0, 10, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "U–D • Socket gasket",
+      "from": [5.84375, 5.4375, 5.84375],
+      "to": [10.15625, 10.5625, 10.15625],
+      "faces": {
+        "north": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "east": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "south": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "west": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "up": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" },
+        "down": { "uv": [2.55, 0, 2.95, 16], "texture": "#cable" }
+      }
+    },
+    {
+      "name": "U–D • Cyan seal",
+      "from": [5.875, 5.375, 5.875],
+      "to": [10.125, 10.625, 10.125],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" },
+        "east": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" },
+        "south": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" },
+        "west": { "uv": [3.1, 0, 3.45, 16], "texture": "#light" },
+        "up": { "uv": [3.55, 0, 4.45, 16], "texture": "#light" },
+        "down": { "uv": [3.55, 0, 4.45, 16], "texture": "#light" }
+      },
+      "neoforge_data": { "block_light": 15, "sky_light": 15, "ambient_occlusion": false }
+    },
+    {
+      "name": "U–D • Flush port",
+      "from": [5.96875, 5.3125, 5.96875],
+      "to": [10.03125, 10.6875, 10.03125],
+      "faces": {
+        "north": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "east": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "south": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "west": { "uv": [6, 0, 10, 16], "texture": "#cable" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#end" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#end" }
+      }
+    }
+  ]
+}

@@ -24,7 +24,7 @@ public final class MachineNet {
 
     public static final DeferredBlock<NetworkCableBlock> NETWORK_CABLE = BLOCKS.registerBlock(
             "network_cable", NetworkCableBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(0.5F).sound(SoundType.METAL).noOcclusion());
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.5F).sound(SoundType.METAL).noOcclusion());
 
     public MachineNet(IEventBus modBus) {
         ITEMS.registerSimpleBlockItem(NETWORK_CABLE);

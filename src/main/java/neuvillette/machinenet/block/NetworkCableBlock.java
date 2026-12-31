@@ -1,7 +1,6 @@
 package neuvillette.machinenet.block;
 
 import com.mojang.serialization.MapCodec;
-import java.util.Set;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,32 +14,16 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class NetworkCableBlock extends PipeBlock {
     public static final MapCodec<NetworkCableBlock> CODEC = simpleCodec(NetworkCableBlock::new);
 
     public NetworkCableBlock(BlockBehaviour.Properties properties) {
         super(2.0F / 16.0F, properties);
-        BlockState disconnected = stateDefinition.any()
+        registerDefaultState(stateDefinition.any()
                 .setValue(NORTH, false).setValue(SOUTH, false)
                 .setValue(EAST, false).setValue(WEST, false)
-                .setValue(UP, false).setValue(DOWN, false);
-        registerDefaultState(disconnected);
-
-        // Only straight runs omit the wider connector in the multipart model.
-        Set<BlockState> straight = Set.of(
-                disconnected.setValue(NORTH, true).setValue(SOUTH, true),
-                disconnected.setValue(EAST, true).setValue(WEST, true),
-                disconnected.setValue(UP, true).setValue(DOWN, true));
-        VoxelShape connector = Block.box(5, 5, 5, 11, 11, 11);
-        for (BlockState state : stateDefinition.getPossibleStates()) {
-            if (!straight.contains(state)) {
-                int index = getAABBIndex(state);
-                shapeByIndex[index] = Shapes.or(shapeByIndex[index], connector);
-            }
-        }
+                .setValue(UP, false).setValue(DOWN, false));
     }
 
     @Override
