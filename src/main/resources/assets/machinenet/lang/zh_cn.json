@@ -1,4 +1,8 @@
 {
   "itemGroup.machinenet.main": "机械网络",
-  "block.machinenet.network_cable": "网线"
+  "block.machinenet.network_cable": "网线",
+  "config.jade.plugin_machinenet": "机械网络",
+  "config.jade.plugin_machinenet.network_id": "网络 ID",
+  "tooltip.machinenet.network_id": "网络 ID：%s",
+  "tooltip.machinenet.disconnected": "未连接"
 }

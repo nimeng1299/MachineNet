@@ -1,4 +1,8 @@
 {
   "itemGroup.machinenet.main": "MachineNet",
-  "block.machinenet.network_cable": "Network Cable"
+  "block.machinenet.network_cable": "Network Cable",
+  "config.jade.plugin_machinenet": "MachineNet",
+  "config.jade.plugin_machinenet.network_id": "Network ID",
+  "tooltip.machinenet.network_id": "Network ID: %s",
+  "tooltip.machinenet.disconnected": "Disconnected"
 }

@@ -1,6 +1,7 @@
 package neuvillette.machinenet;
 
 import com.mojang.logging.LogUtils;
+import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -9,9 +10,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import neuvillette.machinenet.block.NetworkCableBlock;
+import neuvillette.machinenet.network.CableNetworks;
 
 @Mod(MachineNet.MOD_ID)
 public final class MachineNet {
@@ -21,6 +26,11 @@ public final class MachineNet {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MOD_ID);
+
+    public static final Supplier<AttachmentType<CableNetworks>> NETWORKS = ATTACHMENTS.register(
+            "networks", () -> AttachmentType.builder(CableNetworks::new).build());
 
     public static final DeferredBlock<NetworkCableBlock> NETWORK_CABLE = BLOCKS.registerBlock(
             "network_cable", NetworkCableBlock::new,
@@ -37,6 +47,9 @@ public final class MachineNet {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         CREATIVE_TABS.register(modBus);
+        ATTACHMENTS.register(modBus);
+        NeoForge.EVENT_BUS.addListener(CableNetworks::onChunkLoad);
+        NeoForge.EVENT_BUS.addListener(CableNetworks::onChunkUnload);
         LogUtils.getLogger().info("MachineNet loaded");
     }
 }

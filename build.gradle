@@ -34,10 +34,19 @@ configurations {
 dependencies {
     devMods "maven.modrinth:jade:${jade_version}"
     devMods "maven.modrinth:emi:${emi_version}"
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+test {
+    useJUnitPlatform()
+    workingDir layout.buildDirectory
 }
 
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo sourceSets.test
     parchment {
         minecraftVersion = project.minecraft_version
         mappingsVersion = project.parchment_mappings_version
