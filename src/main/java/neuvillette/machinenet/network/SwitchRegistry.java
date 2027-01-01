@@ -16,6 +16,8 @@ import neuvillette.machinenet.util.BiMap;
 
 /** 同一存档的所有维度共享，只在服务端主线程访问。仅登记已加载且已接线的交换机。 */
 public final class SwitchRegistry {
+    private static final IpAddress DEFAULT_LAN_IP = new IpAddress(192, 168, 1, 1);
+
     private record NetworkKey(ResourceKey<Level> dimension, long id) {}
 
     private final BiMap<NetworkKey, GlobalPos> switches = new BiMap<>();
@@ -51,6 +53,12 @@ public final class SwitchRegistry {
     public long getNetworkId(GlobalPos position) {
         NetworkKey key = switches.inverse().get(position);
         return key == null ? 0 : key.id();
+    }
+
+    /** 默认地址随登记转移，断线或冲突的交换机不占用该地址。 */
+    @Nullable
+    public IpAddress getDefaultLanIpAddress(GlobalPos position) {
+        return getNetworkId(position) == 0 ? null : DEFAULT_LAN_IP;
     }
 
     void register(ResourceKey<Level> dimension, long networkId, long pos) {

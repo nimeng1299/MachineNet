@@ -30,6 +30,7 @@ class SwitchRegistryTest {
         assertNotEquals(0, id);
         assertEquals(position(x), registry.getSwitchPosition(Level.OVERWORLD, id));
         assertEquals(id, registry.getNetworkId(position(x)));
+        assertEquals(IpAddress.parse("192.168.1.1"), registry.getDefaultLanIpAddress(position(x)));
     }
 
     @Test
@@ -42,9 +43,11 @@ class SwitchRegistryTest {
         assertOwner(1, id);
         assertEquals(id, networks.getDeviceNetworkId(pos(-1)));
         assertEquals(0, registry.getNetworkId(position(-1)));
+        assertNull(registry.getDefaultLanIpAddress(position(-1)));
 
         networks.removeNode(pos(1));
         assertEquals(0, registry.getNetworkId(position(1)));
+        assertNull(registry.getDefaultLanIpAddress(position(1)));
         assertOwner(-1, id);
         networks.removeNode(pos(-1));
         assertNull(registry.getSwitchPosition(Level.OVERWORLD, id));
@@ -54,12 +57,14 @@ class SwitchRegistryTest {
     void registersOnConnectionAndForgetsTheLastRemovedCable() {
         addSwitch(0);
         assertNull(registry.getSwitchPosition(Level.OVERWORLD, 0));
+        assertNull(registry.getDefaultLanIpAddress(position(0)));
         networks.addCable(pos(1));
         long id = networks.getCableNetworkId(pos(1));
         assertOwner(0, id);
         networks.removeNode(pos(1));
         assertNull(registry.getSwitchPosition(Level.OVERWORLD, id));
         assertEquals(0, registry.getNetworkId(position(0)));
+        assertNull(registry.getDefaultLanIpAddress(position(0)));
         networks.addCable(pos(-1));
         assertOwner(0, networks.getCableNetworkId(pos(-1)));
     }
@@ -80,6 +85,7 @@ class SwitchRegistryTest {
         assertOwner(3, right);
         assertNull(registry.getSwitchPosition(Level.OVERWORLD, left));
         assertEquals(0, registry.getNetworkId(position(-2)));
+        assertNull(registry.getDefaultLanIpAddress(position(-2)));
         networks.removeNode(pos(0));
         assertOwner(-2, networks.getCableNetworkId(pos(-1)));
         assertOwner(3, right);
