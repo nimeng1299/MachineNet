@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import neuvillette.machinenet.MachineNet;
 import neuvillette.machinenet.block.NetworkCableBlock;
 import neuvillette.machinenet.block.NetworkDeviceBlock;
+import neuvillette.machinenet.block.NetworkDeviceBlockEntity;
 import neuvillette.machinenet.network.NetworkNode;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
@@ -24,12 +25,14 @@ public final class MachineNetJadePlugin implements IWailaPlugin {
     public void register(IWailaCommonRegistration registration) {
         registration.registerBlockDataProvider(NetworkIdProvider.INSTANCE, NetworkCableBlock.class);
         registration.registerBlockDataProvider(NetworkIdProvider.INSTANCE, NetworkDeviceBlock.class);
+        registration.registerBlockDataProvider(IpAddressProvider.INSTANCE, NetworkDeviceBlock.class);
     }
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
         registration.registerBlockComponent(NetworkIdProvider.INSTANCE, NetworkCableBlock.class);
         registration.registerBlockComponent(NetworkIdProvider.INSTANCE, NetworkDeviceBlock.class);
+        registration.registerBlockComponent(IpAddressProvider.INSTANCE, NetworkDeviceBlock.class);
     }
 
     private enum NetworkIdProvider implements IServerDataProvider<BlockAccessor>, IBlockComponentProvider {
@@ -61,6 +64,37 @@ public final class MachineNetJadePlugin implements IWailaPlugin {
                     ? Component.translatable("tooltip.machinenet.disconnected")
                     : Component.literal(Long.toString(id));
             tooltip.add(Component.translatable("tooltip.machinenet.network_id", value));
+        }
+    }
+
+    private enum IpAddressProvider implements IServerDataProvider<BlockAccessor>, IBlockComponentProvider {
+        INSTANCE;
+
+        private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MachineNet.MOD_ID, "ip_address");
+        private static final String IP_ADDRESS = UID.toString();
+
+        @Override
+        public ResourceLocation getUid() {
+            return UID;
+        }
+
+        @Override
+        public void appendServerData(CompoundTag data, BlockAccessor accessor) {
+            String ip = accessor.getBlockEntity() instanceof NetworkDeviceBlockEntity device ? device.getIpAddress() : null;
+            data.putString(IP_ADDRESS, ip == null ? "" : ip);
+        }
+
+        @Override
+        public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+            CompoundTag data = accessor.getServerData();
+            if (!data.contains(IP_ADDRESS)) {
+                return;
+            }
+            String ip = data.getString(IP_ADDRESS);
+            Component value = ip.isBlank()
+                    ? Component.translatable("tooltip.machinenet.unassigned")
+                    : Component.literal(ip);
+            tooltip.add(Component.translatable("tooltip.machinenet.ip_address", value));
         }
     }
 }

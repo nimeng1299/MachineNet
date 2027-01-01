@@ -4,6 +4,9 @@
   "block.machinenet.network_switch": "交换机",
   "config.jade.plugin_machinenet": "机械网络",
   "config.jade.plugin_machinenet.network_id": "网络 ID",
+  "config.jade.plugin_machinenet.ip_address": "IP 地址",
   "tooltip.machinenet.network_id": "网络 ID：%s",
+  "tooltip.machinenet.ip_address": "IP 地址：%s",
+  "tooltip.machinenet.unassigned": "未分配",
   "tooltip.machinenet.disconnected": "未连接"
 }

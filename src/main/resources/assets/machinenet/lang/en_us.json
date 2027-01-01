@@ -4,6 +4,9 @@
   "block.machinenet.network_switch": "Network Switch",
   "config.jade.plugin_machinenet": "MachineNet",
   "config.jade.plugin_machinenet.network_id": "Network ID",
+  "config.jade.plugin_machinenet.ip_address": "IP Address",
   "tooltip.machinenet.network_id": "Network ID: %s",
+  "tooltip.machinenet.ip_address": "IP Address: %s",
+  "tooltip.machinenet.unassigned": "Unassigned",
   "tooltip.machinenet.disconnected": "Disconnected"
 }
