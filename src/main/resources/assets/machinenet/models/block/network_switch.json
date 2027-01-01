@@ -1,0 +1,277 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "machinenet:block/network_switch",
+    "switch": "machinenet:block/network_switch"
+  },
+  "elements": [
+    {
+      "name": "Top cover",
+      "from": [0, 7.75, 1],
+      "to": [16, 9, 15],
+      "faces": {
+        "north": { "uv": [0, 13.25, 8, 13.875], "texture": "#switch" },
+        "east": { "uv": [0, 13.25, 8, 13.875], "texture": "#switch" },
+        "south": { "uv": [0, 13.25, 8, 13.875], "texture": "#switch" },
+        "west": { "uv": [0, 13.25, 8, 13.875], "texture": "#switch" },
+        "up": { "uv": [0, 0, 8, 7], "texture": "#switch" },
+        "down": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Vented chassis",
+      "from": [0, 1.5, 1.75],
+      "to": [16, 7.75, 15],
+      "faces": {
+        "north": { "uv": [0, 7, 8, 10.125], "texture": "#switch" },
+        "east": { "uv": [7, 10.125, 0.375, 13.25], "texture": "#switch" },
+        "south": { "uv": [8, 7, 16, 10.125], "texture": "#switch" },
+        "west": { "uv": [0.375, 10.125, 7, 13.25], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Bottom cover",
+      "from": [0, 0.5, 1],
+      "to": [16, 1.5, 15],
+      "faces": {
+        "north": { "uv": [0, 13.875, 8, 14.375], "texture": "#switch" },
+        "east": { "uv": [0, 13.875, 8, 14.375], "texture": "#switch" },
+        "south": { "uv": [0, 13.875, 8, 14.375], "texture": "#switch" },
+        "west": { "uv": [0, 13.875, 8, 14.375], "texture": "#switch" },
+        "up": { "uv": [15.25, 10.375, 15.75, 11.125], "texture": "#switch" },
+        "down": { "uv": [8, 0, 16, 7], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Left end cap",
+      "from": [15, 1.5, 1],
+      "to": [16, 7.75, 1.75],
+      "faces": {
+        "north": { "uv": [0, 7, 0.5, 10.125], "texture": "#switch" },
+        "east": { "uv": [0.375, 10.125, 0, 13.25], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Right end cap",
+      "from": [0, 1.5, 1],
+      "to": [1, 7.75, 1.75],
+      "faces": {
+        "north": { "uv": [7.5, 7, 8, 10.125], "texture": "#switch" },
+        "east": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [0, 10.125, 0.375, 13.25], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Foot R front",
+      "from": [1, 0, 2],
+      "to": [3.5, 0.5, 4.5],
+      "faces": {
+        "north": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "east": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "south": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "west": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "down": { "uv": [9.25, 11.875, 9.75, 12.625], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Foot R rear",
+      "from": [1, 0, 11.5],
+      "to": [3.5, 0.5, 14],
+      "faces": {
+        "north": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "east": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "south": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "west": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "down": { "uv": [9.25, 11.875, 9.75, 12.625], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Foot L front",
+      "from": [12.5, 0, 2],
+      "to": [15, 0.5, 4.5],
+      "faces": {
+        "north": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "east": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "south": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "west": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "down": { "uv": [9.25, 11.875, 9.75, 12.625], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Foot L rear",
+      "from": [12.5, 0, 11.5],
+      "to": [15, 0.5, 14],
+      "faces": {
+        "north": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "east": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "south": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "west": { "uv": [0, 14.375, 1.25, 14.625], "texture": "#switch" },
+        "down": { "uv": [9.25, 11.875, 9.75, 12.625], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Power and status indicators",
+      "from": [12, 1.75, 1.25],
+      "to": [15, 6.75, 1.75],
+      "faces": {
+        "north": { "uv": [0.5, 7.5, 2, 10], "texture": "#switch" },
+        "west": { "uv": [15.25, 10.375, 15.75, 11.125], "texture": "#switch" },
+        "up": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" },
+        "down": { "uv": [8.25, 11.875, 8.75, 12.625], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Upper shield rail",
+      "from": [1, 6.5, 1.125],
+      "to": [12, 6.75, 1.75],
+      "faces": {
+        "north": { "uv": [2, 7.5, 7.5, 7.625], "texture": "#switch" },
+        "east": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" },
+        "up": { "uv": [12.25, 10.375, 12.75, 11.125], "texture": "#switch" },
+        "down": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Middle shield rail",
+      "from": [1, 4, 1.125],
+      "to": [12, 4.5, 1.75],
+      "faces": {
+        "north": { "uv": [2, 8.625, 7.5, 8.875], "texture": "#switch" },
+        "east": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" },
+        "up": { "uv": [12.25, 10.375, 12.75, 11.125], "texture": "#switch" },
+        "down": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Lower shield rail",
+      "from": [1, 1.75, 1.125],
+      "to": [12, 2, 1.75],
+      "faces": {
+        "north": { "uv": [2, 9.875, 7.5, 10], "texture": "#switch" },
+        "east": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" },
+        "up": { "uv": [12.25, 10.375, 12.75, 11.125], "texture": "#switch" },
+        "down": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Top socket rib 1",
+      "from": [11.75, 4.5, 1.125],
+      "to": [12, 6.5, 1.75],
+      "faces": {
+        "north": { "uv": [2, 7.625, 2.125, 8.625], "texture": "#switch" },
+        "east": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Top socket rib 2",
+      "from": [9, 4.5, 1.125],
+      "to": [9.5, 6.5, 1.75],
+      "faces": {
+        "north": { "uv": [3.25, 7.625, 3.5, 8.625], "texture": "#switch" },
+        "east": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Top socket rib 3",
+      "from": [6.25, 4.5, 1.125],
+      "to": [6.75, 6.5, 1.75],
+      "faces": {
+        "north": { "uv": [4.625, 7.625, 4.875, 8.625], "texture": "#switch" },
+        "east": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Top socket rib 4",
+      "from": [3.5, 4.5, 1.125],
+      "to": [4, 6.5, 1.75],
+      "faces": {
+        "north": { "uv": [6, 7.625, 6.25, 8.625], "texture": "#switch" },
+        "east": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Top socket rib 5",
+      "from": [1, 4.5, 1.125],
+      "to": [1.25, 6.5, 1.75],
+      "faces": {
+        "north": { "uv": [7.375, 7.625, 7.5, 8.625], "texture": "#switch" },
+        "east": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Bottom socket rib 1",
+      "from": [11.75, 2, 1.125],
+      "to": [12, 4, 1.75],
+      "faces": {
+        "north": { "uv": [2, 8.875, 2.125, 9.875], "texture": "#switch" },
+        "east": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Bottom socket rib 2",
+      "from": [9, 2, 1.125],
+      "to": [9.5, 4, 1.75],
+      "faces": {
+        "north": { "uv": [3.25, 8.875, 3.5, 9.875], "texture": "#switch" },
+        "east": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Bottom socket rib 3",
+      "from": [6.25, 2, 1.125],
+      "to": [6.75, 4, 1.75],
+      "faces": {
+        "north": { "uv": [4.625, 8.875, 4.875, 9.875], "texture": "#switch" },
+        "east": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Bottom socket rib 4",
+      "from": [3.5, 2, 1.125],
+      "to": [4, 4, 1.75],
+      "faces": {
+        "north": { "uv": [6, 8.875, 6.25, 9.875], "texture": "#switch" },
+        "east": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    },
+    {
+      "name": "Bottom socket rib 5",
+      "from": [1, 2, 1.125],
+      "to": [1.25, 4, 1.75],
+      "faces": {
+        "north": { "uv": [7.375, 8.875, 7.5, 9.875], "texture": "#switch" },
+        "east": { "uv": [14.25, 10.375, 14.75, 11.125], "texture": "#switch" },
+        "west": { "uv": [13.25, 10.375, 13.75, 11.125], "texture": "#switch" }
+      }
+    }
+  ],
+  "display": {
+    "ground": {
+      "translation": [0, 4, 0],
+      "scale": [0.3, 0.3, 0.3]
+    },
+    "gui": {
+      "rotation": [26, -150, 0],
+      "translation": [0, 2.25, 0],
+      "scale": [0.675, 0.675, 0.675]
+    },
+    "fixed": {
+      "rotation": [0, -180, 0],
+      "translation": [0, 1.75, 0],
+      "scale": [0.5, 0.5, 0.5]
+    }
+  }
+}

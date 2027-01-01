@@ -16,6 +16,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import neuvillette.machinenet.block.NetworkCableBlock;
+import neuvillette.machinenet.block.NetworkSwitchBlock;
 import neuvillette.machinenet.network.CableNetworks;
 
 @Mod(MachineNet.MOD_ID)
@@ -35,13 +36,20 @@ public final class MachineNet {
     public static final DeferredBlock<NetworkCableBlock> NETWORK_CABLE = BLOCKS.registerBlock(
             "network_cable", NetworkCableBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.5F).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredBlock<NetworkSwitchBlock> NETWORK_SWITCH = BLOCKS.registerBlock(
+            "network_switch", NetworkSwitchBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(1.5F).sound(SoundType.METAL).noOcclusion());
 
     public MachineNet(IEventBus modBus) {
         ITEMS.registerSimpleBlockItem(NETWORK_CABLE);
+        ITEMS.registerSimpleBlockItem(NETWORK_SWITCH);
         CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.machinenet.main"))
                 .icon(NETWORK_CABLE::toStack)
-                .displayItems((parameters, output) -> output.accept(NETWORK_CABLE.get()))
+                .displayItems((parameters, output) -> {
+                    output.accept(NETWORK_CABLE.get());
+                    output.accept(NETWORK_SWITCH.get());
+                })
                 .build());
 
         BLOCKS.register(modBus);
