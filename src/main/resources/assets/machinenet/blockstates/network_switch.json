@@ -1,8 +1,15 @@
 {
-  "variants": {
-    "facing=north": { "model": "machinenet:block/network_switch" },
-    "facing=east": { "model": "machinenet:block/network_switch", "y": 90 },
-    "facing=south": { "model": "machinenet:block/network_switch", "y": 180 },
-    "facing=west": { "model": "machinenet:block/network_switch", "y": 270 }
-  }
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "machinenet:block/network_switch" } },
+    { "when": { "facing": "east" }, "apply": { "model": "machinenet:block/network_switch", "y": 90 } },
+    { "when": { "facing": "south" }, "apply": { "model": "machinenet:block/network_switch", "y": 180 } },
+    { "when": { "facing": "west" }, "apply": { "model": "machinenet:block/network_switch", "y": 270 } },
+    { "when": { "north": "true" }, "apply": { "model": "machinenet:block/network_switch_socket" } },
+    { "when": { "east": "true" }, "apply": { "model": "machinenet:block/network_switch_socket", "y": 90 } },
+    { "when": { "south": "true" }, "apply": { "model": "machinenet:block/network_switch_socket", "y": 180 } },
+    { "when": { "west": "true" }, "apply": { "model": "machinenet:block/network_switch_socket", "y": 270 } },
+    { "when": { "down": "true" }, "apply": { "model": "machinenet:block/network_switch_socket", "x": 90 } },
+    { "when": { "up": "true" }, "apply": { "model": "machinenet:block/network_cable_core", "x": 270 } },
+    { "when": { "up": "true" }, "apply": { "model": "machinenet:block/network_cable_side", "x": 270 } }
+  ]
 }

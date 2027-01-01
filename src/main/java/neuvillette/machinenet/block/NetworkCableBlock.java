@@ -85,7 +85,7 @@ public final class NetworkCableBlock extends PipeBlock implements NetworkNode {
         return transformConnections(state, mirror::mirror);
     }
 
-    private static BlockState transformConnections(BlockState state, UnaryOperator<Direction> transform) {
+    static BlockState transformConnections(BlockState state, UnaryOperator<Direction> transform) {
         BlockState result = state;
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             result = result.setValue(PROPERTY_BY_DIRECTION.get(transform.apply(direction)),

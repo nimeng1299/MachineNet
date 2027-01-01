@@ -48,6 +48,10 @@ public final class CableNetworks {
             chunk.findBlocks(CableNetworks::isNetworkBlock, (pos, state) -> {
                 if (state.getBlock() instanceof NetworkDeviceBlock device) {
                     networks.updateDevice(pos.asLong(), side -> device.canConnectCable(state, side));
+                    // 旧存档里的交换机和网线没有互连的方块状态。等区块可用后再读取邻居。
+                    if (state.is(MachineNet.NETWORK_SWITCH)) {
+                        level.scheduleTick(pos, device, 1);
+                    }
                 } else {
                     networks.addCable(pos.asLong());
                 }
