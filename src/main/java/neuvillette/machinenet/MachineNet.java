@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -20,6 +21,7 @@ import neuvillette.machinenet.block.NetworkCableBlock;
 import neuvillette.machinenet.block.NetworkDeviceBlockEntity;
 import neuvillette.machinenet.block.NetworkSwitchBlock;
 import neuvillette.machinenet.network.CableNetworks;
+import neuvillette.machinenet.network.SwitchRegistry;
 
 @Mod(MachineNet.MOD_ID)
 public final class MachineNet {
@@ -34,8 +36,11 @@ public final class MachineNet {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MOD_ID);
 
+    public static final Supplier<AttachmentType<SwitchRegistry>> SWITCHES = ATTACHMENTS.register(
+            "switches", () -> AttachmentType.builder(SwitchRegistry::new).build());
     public static final Supplier<AttachmentType<CableNetworks>> NETWORKS = ATTACHMENTS.register(
-            "networks", () -> AttachmentType.builder(CableNetworks::new).build());
+            "networks", () -> AttachmentType.builder(holder ->
+                    holder instanceof ServerLevel level ? new CableNetworks(level) : new CableNetworks()).build());
 
     public static final DeferredBlock<NetworkCableBlock> NETWORK_CABLE = BLOCKS.registerBlock(
             "network_cable", NetworkCableBlock::new,

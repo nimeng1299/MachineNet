@@ -1,5 +1,8 @@
 package neuvillette.machinenet.compat.jade;
 
+import java.util.Objects;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -8,7 +11,9 @@ import neuvillette.machinenet.MachineNet;
 import neuvillette.machinenet.block.NetworkCableBlock;
 import neuvillette.machinenet.block.NetworkDeviceBlock;
 import neuvillette.machinenet.block.NetworkDeviceBlockEntity;
+import neuvillette.machinenet.block.NetworkSwitchBlock;
 import neuvillette.machinenet.network.NetworkNode;
+import neuvillette.machinenet.network.SwitchRegistry;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IServerDataProvider;
@@ -40,6 +45,7 @@ public final class MachineNetJadePlugin implements IWailaPlugin {
 
         private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MachineNet.MOD_ID, "network_id");
         private static final String ID = "machinenet:network_id";
+        private static final String SWITCH_CONFLICT = "machinenet:switch_conflict";
 
         @Override
         public ResourceLocation getUid() {
@@ -49,7 +55,12 @@ public final class MachineNetJadePlugin implements IWailaPlugin {
         @Override
         public void appendServerData(CompoundTag data, BlockAccessor accessor) {
             if (accessor.getLevel() instanceof ServerLevel level && accessor.getBlock() instanceof NetworkNode node) {
-                data.putLong(ID, node.getNetworkId(level, accessor.getPosition()));
+                long id = node.getNetworkId(level, accessor.getPosition());
+                data.putLong(ID, id);
+                if (node instanceof NetworkSwitchBlock) {
+                    GlobalPos registered = SwitchRegistry.get(level.getServer()).getSwitchPosition(level.dimension(), id);
+                    data.putBoolean(SWITCH_CONFLICT, registered != null && !registered.pos().equals(accessor.getPosition()));
+                }
             }
         }
 
@@ -64,6 +75,9 @@ public final class MachineNetJadePlugin implements IWailaPlugin {
                     ? Component.translatable("tooltip.machinenet.disconnected")
                     : Component.literal(Long.toString(id));
             tooltip.add(Component.translatable("tooltip.machinenet.network_id", value));
+            if (data.getBoolean(SWITCH_CONFLICT)) {
+                tooltip.add(Component.translatable("tooltip.machinenet.switch_conflict").withStyle(ChatFormatting.RED));
+            }
         }
     }
 
@@ -71,7 +85,8 @@ public final class MachineNetJadePlugin implements IWailaPlugin {
         INSTANCE;
 
         private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MachineNet.MOD_ID, "ip_address");
-        private static final String IP_ADDRESS = UID.toString();
+        private static final String PUBLIC_IP_ADDRESS = "machinenet:public_ip_address";
+        private static final String LAN_IP_ADDRESS = "machinenet:lan_ip_address";
 
         @Override
         public ResourceLocation getUid() {
@@ -80,21 +95,28 @@ public final class MachineNetJadePlugin implements IWailaPlugin {
 
         @Override
         public void appendServerData(CompoundTag data, BlockAccessor accessor) {
-            String ip = accessor.getBlockEntity() instanceof NetworkDeviceBlockEntity device ? device.getIpAddress() : null;
-            data.putString(IP_ADDRESS, ip == null ? "" : ip);
+            if (accessor.getBlockEntity() instanceof NetworkDeviceBlockEntity device) {
+                data.putString(PUBLIC_IP_ADDRESS, Objects.toString(device.getPublicIpAddress(), ""));
+                data.putString(LAN_IP_ADDRESS, Objects.toString(device.getLanIpAddress(), ""));
+            }
         }
 
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
             CompoundTag data = accessor.getServerData();
-            if (!data.contains(IP_ADDRESS)) {
+            appendAddress(tooltip, data, PUBLIC_IP_ADDRESS, "tooltip.machinenet.public_ip_address");
+            appendAddress(tooltip, data, LAN_IP_ADDRESS, "tooltip.machinenet.lan_ip_address");
+        }
+
+        private static void appendAddress(ITooltip tooltip, CompoundTag data, String key, String translationKey) {
+            if (!data.contains(key)) {
                 return;
             }
-            String ip = data.getString(IP_ADDRESS);
+            String ip = data.getString(key);
             Component value = ip.isBlank()
                     ? Component.translatable("tooltip.machinenet.unassigned")
                     : Component.literal(ip);
-            tooltip.add(Component.translatable("tooltip.machinenet.ip_address", value));
+            tooltip.add(Component.translatable(translationKey, value));
         }
     }
 }

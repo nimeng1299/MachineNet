@@ -39,7 +39,7 @@ public abstract class NetworkDeviceBlock extends Block implements EntityBlock, N
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (level instanceof ServerLevel server) {
-            server.getData(MachineNet.NETWORKS).updateDevice(pos.asLong(), side -> canConnectCable(state, side));
+            server.getData(MachineNet.NETWORKS).updateDevice(pos.asLong(), this, state);
         }
     }
 

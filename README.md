@@ -27,6 +27,23 @@ Minecraft 1.21.1 的 NeoForge 模组，模组 ID 为 `machinenet`。开发使用
 
 服务端和客户端安装 Jade 后，准星指向网线或机器即可查看网络 ID。没有接线的机器会显示“未连接”。不安装 Jade 也能使用网络功能。
 
+## 交换机
+
+每个网络只登记一台交换机。先放交换机再接线也能登记。接入第二台时，原交换机保留登记，指向第二台时 Jade 会用红字显示“错误：当前网络已有交换机”。拆除或断开已登记的交换机后，仍在该网络中的下一台自动接替。
+
+网络合并时优先保留沿用原 ID 的网络所登记的交换机，拆分后各网络分别登记。登记表随区块加载重建，区块卸载时移除相关登记。重启后如果仍有多台交换机，登记顺序取决于加载和接线顺序。
+
+在服务端主线程中，同一存档的所有维度共享 `SwitchRegistry`。不同维度可能有相同的网络 ID，查询时传入目标维度。
+
+```java
+SwitchRegistry registry = SwitchRegistry.get(server);
+GlobalPos position = registry.getSwitchPosition(dimension, networkId);
+NetworkDeviceBlockEntity device = SwitchRegistry.getSwitchEntity(server, dimension, networkId);
+long registeredId = registry.getNetworkId(GlobalPos.of(dimension, blockPos));
+```
+
+位置和实体查询未命中时返回 `null`，实体查询不会加载区块。按位置反查时，未登记的交换机返回 `0`。要查看冲突交换机实际接入的网络，仍可调用 `NetworkNode.getNetworkId(level, pos)`。
+
 ## Gradle 目录
 
 在本机 Windows 上，项目的 `gradlew.bat` 和 Git Bash 的 `./gradlew` 使用 `E:\code\MachineNet\gradle` 作为 `GRADLE_USER_HOME`，存放 Gradle 发行版、依赖和 Minecraft 开发资源。该设置仅对本次 Wrapper 调用生效。其他机器没有 `E:\code\MachineNet` 时沿用原有 Gradle 设置。

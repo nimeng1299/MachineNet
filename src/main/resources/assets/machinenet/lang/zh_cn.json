@@ -6,7 +6,9 @@
   "config.jade.plugin_machinenet.network_id": "网络 ID",
   "config.jade.plugin_machinenet.ip_address": "IP 地址",
   "tooltip.machinenet.network_id": "网络 ID：%s",
-  "tooltip.machinenet.ip_address": "IP 地址：%s",
+  "tooltip.machinenet.switch_conflict": "错误：当前网络已有交换机",
+  "tooltip.machinenet.public_ip_address": "公网 IP 地址：%s",
+  "tooltip.machinenet.lan_ip_address": "局域网 IP 地址：%s",
   "tooltip.machinenet.unassigned": "未分配",
   "tooltip.machinenet.disconnected": "未连接"
 }
