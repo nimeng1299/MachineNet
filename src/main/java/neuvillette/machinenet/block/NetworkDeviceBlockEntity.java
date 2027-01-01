@@ -15,6 +15,7 @@ import neuvillette.machinenet.network.SwitchRegistry;
 
 public class NetworkDeviceBlockEntity extends BlockEntity {
     private static final String LAN_ADDRESS_TABLE = "LanAddressTable";
+    private static final int LAN_IP_RETRY_TICKS = 10;
 
     @Nullable
     protected IpAddress publicIpAddress;
@@ -22,10 +23,28 @@ public class NetworkDeviceBlockEntity extends BlockEntity {
     protected IpAddress lanIpAddress;
     @Nullable
     private final LanAddressTable lanAddressTable;
+    private long nextLanIpRequestTick;
 
     public NetworkDeviceBlockEntity(BlockPos pos, BlockState state) {
         super(MachineNet.NETWORK_DEVICE.get(), pos, state);
         lanAddressTable = state.getBlock() instanceof NetworkSwitchBlock ? new LanAddressTable(this::setChanged) : null;
+    }
+
+    /** 放置和服务端 tick 共用重试时间，避免同一 tick 重复申请。 */
+    void tryRequestLanIpAddress(ServerLevel server) {
+        long now = server.getGameTime();
+        if (getLanIpAddress() != null || now < nextLanIpRequestTick) {
+            return;
+        }
+        nextLanIpRequestTick = now + LAN_IP_RETRY_TICKS;
+        long networkId = server.getData(MachineNet.NETWORKS).getDeviceNetworkId(worldPosition.asLong());
+        if (networkId == 0) {
+            return;
+        }
+        NetworkDeviceBlockEntity networkSwitch = SwitchRegistry.getSwitchEntity(server.getServer(), server.dimension(), networkId);
+        if (networkSwitch != null) {
+            lanIpAddress = networkSwitch.allocateLanIpAddress(worldPosition);
+        }
     }
 
     /** 仅交换机持有自己的局域网地址表。 */
