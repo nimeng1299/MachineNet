@@ -16,7 +16,7 @@ import neuvillette.machinenet.util.BiMap;
 
 /** 同一存档的所有维度共享，只在服务端主线程访问。仅登记已加载且已接线的交换机。 */
 public final class SwitchRegistry {
-    private static final IpAddress DEFAULT_LAN_IP = new IpAddress(192, 168, 1, 1);
+    static final IpAddress DEFAULT_LAN_IP = new IpAddress(192, 168, 1, 1);
 
     private record NetworkKey(ResourceKey<Level> dimension, long id) {}
 

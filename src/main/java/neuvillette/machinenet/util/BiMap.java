@@ -3,6 +3,7 @@ package neuvillette.machinenet.util;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.BiConsumer;
 import javax.annotation.Nullable;
 
 /** 键和值都唯一且不能为 null 的双向映射。两个方向的查询平均耗时均为 O(1)。 */
@@ -26,6 +27,10 @@ public final class BiMap<K, V> {
     @Nullable
     public V get(K key) {
         return entries.get(key);
+    }
+
+    public void forEach(BiConsumer<? super K, ? super V> action) {
+        entries.forEach(action);
     }
 
     /**

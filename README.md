@@ -44,6 +44,10 @@ long registeredId = registry.getNetworkId(GlobalPos.of(dimension, blockPos));
 
 位置和实体查询未命中时返回 `null`，实体查询不会加载区块。按位置反查时，未登记的交换机返回 `0`。要查看冲突交换机实际接入的网络，仍可调用 `NetworkNode.getNetworkId(level, pos)`。
 
+每台交换机有独立的局域网地址表。在服务端调用 `device.allocateLanIpAddress(pos)`，传入同维度机器的方块坐标。已有记录时直接返回原 IP，否则从 `192.168.1.2` 到 `192.168.1.254` 依次查找并记录第一个空闲地址。设备不是交换机或没有可分配的地址时返回 `null`。
+
+调用 `device.getLanAddressTable().record(ip, pos)` 可手动记录局域网 IP 和坐标。IP 或坐标重复时以最新记录为准。地址表保存在交换机方块实体的 `LanAddressTable` NBT 标签中，重新加载区块或重启世界后会自动恢复。
+
 ## Gradle 目录
 
 在本机 Windows 上，项目的 `gradlew.bat` 和 Git Bash 的 `./gradlew` 使用 `E:\code\MachineNet\gradle` 作为 `GRADLE_USER_HOME`，存放 Gradle 发行版、依赖和 Minecraft 开发资源。该设置仅对本次 Wrapper 调用生效。其他机器没有 `E:\code\MachineNet` 时沿用原有 Gradle 设置。
